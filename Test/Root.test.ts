@@ -266,6 +266,8 @@ test('切后台/回前台：Root 绑定 game hide/show，暂停并恢复 BGM', a
   const { sceneNode, root } = setupWithRoot();
   root.start();
   await waitFor(() => LayerManager.isOpen(UIID.HomePage), 3000);
+  await AudioManager.loadClips(['bgm']);
+  AudioManager.playBgm('bgm');
   const src: any = sceneNode.getComponent(AudioSource);
   assert.equal(src.playing, true);
   const pauseBefore = src.pauseCalls;
