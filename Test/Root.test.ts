@@ -70,7 +70,7 @@ afterEach(() => {
   console.error = origError;
 });
 
-test('start：加载全部资源并进入 HomePage，隐藏加载层、播放 BGM', async () => {
+test('start：加载资源并进入 HomePage，隐藏加载层，初始化音效', async () => {
   const { sceneNode, root } = setupWithRoot();
   root.start();
   await waitFor(() => LayerManager.isOpen(UIID.HomePage), 3000);
@@ -89,10 +89,8 @@ test('start：加载全部资源并进入 HomePage，隐藏加载层、播放 BG
   assert.ok(ConfigLoader.getLevel(1));
   const src: any = sceneNode.getComponent(AudioSource);
   assert.ok(src, 'Scene 节点应添加 AudioSource');
-  assert.equal(src.loop, true);
-  assert.equal(src.playOnAwake, false);
-  assert.equal(src.playCalls, 1);
-  assert.equal(src.clip, AudioManager.getClip('bgm'));
+  assert.equal(src.playCalls, 0);
+  assert.ok(AudioManager.getClip('button_ok'));
 
   // LayerManager 四层与首页
   for (const name of ['LayerUI', 'LayerPopUp', 'LayerDialog', 'LayerNotify']) {
@@ -116,7 +114,7 @@ test('start：加载全部资源并进入 HomePage，隐藏加载层、播放 BG
   assert.ok(charPaths.indexOf('materials/brown') >= 0);
   assert.deepEqual(
     getMock().bundles.get('Audio').loads.map((l: any) => l.path).sort(),
-    ['bgm', 'button_ok']
+    ['button_ok']
   );
 });
 

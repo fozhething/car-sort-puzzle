@@ -32,3 +32,6 @@ Thumbs.db
 
 # 自动游玩测试报告（生成产物）
 reports/
+
+# Local packaging credentials
+/tools/package-private-keys/

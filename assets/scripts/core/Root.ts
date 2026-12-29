@@ -88,7 +88,6 @@ export class Root extends Component {
   private async _runStartup(): Promise<void> {
     try {
       await this.bootstrapGame((progress, text) => this._applyProgress(progress, text));
-      AudioManager.playBgm('bgm');
       if (this._loadingLayer) this._loadingLayer.hide();
       else if (this._loadingNode) this._loadingNode.active = false;
       await LayerManager.open(ALL_UI_IDS[0]);
@@ -204,7 +203,7 @@ export class Root extends Component {
 
     // 6. 音频
     report(0.96, '加载音频');
-    await AudioManager.loadClips(['bgm', 'button_ok']);
+    await AudioManager.loadClips(['button_ok']);
 
     // 7. 在加载页内预热当前存档关卡的车辆/角色节点池，进入游戏时直接复用
     const savedCfg = ConfigLoader.getLevel(UserData.data.level);
